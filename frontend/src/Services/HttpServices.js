@@ -3,7 +3,7 @@ const { default: axios } = require("axios");
 
 
 const app = axios.create({
-    baseURL:process.env.NEXT_PUBLIC_API_URL,
+    baseURL:"http://localhost:5000/api",
     withCredentials:true,
 });
 
@@ -22,7 +22,7 @@ app.interceptors.response.use(
       originalConfig._retry = true;
       try {
         const { data } = await axios.get(
-          `${process.env.NEXT_PUBLIC_API_URL}/user/refresh-token`,
+          `http://localhost:5000/api/user/refresh-token`,
           { withCredentials: true }
         );
         if (data) return app(originalConfig);

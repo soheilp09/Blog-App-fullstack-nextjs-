@@ -2,7 +2,7 @@ export async  function middlewareAuth(request){
        const accessToken = request.cookies.get("accessToken");
        const refreshToken = request.cookies.get("refreshToken");
 
-     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/user/profile`,{
+     const res = await fetch(`http://localhost:5000/api/user/profile`,{
          method:"GET",
          credentials:"include",
          headers:{
